@@ -83,14 +83,15 @@ def main() -> int:
     # ---- 1. 格式校验（复用 runner 的 validate_all，不触发模型加载）----
     from core.runner import validate_all
 
-    # evaluator 模块会 import deepeval / openai 等重依赖。CI 冒烟只做格式+gold 校验，
-    # 依赖缺失时降级跳过格式校验，而不是让整个冒烟脚本崩掉。
+    # evaluator 模块会 import deepeval / openai 等重依赖，且模块级会构造裁判模型
+    # (DeepSeekModel)，无 API Key 时抛 DeepEvalError。CI 冒烟只做格式+gold 校验，
+    # 不碰模型，所以这里捕获任何构造期异常并降级，而不是让冒烟脚本崩掉。
     try:
         from evaluators.agent_eval import AgentEvaluator
         from evaluators.rag_eval import RAGEvaluator
         evaluators = {"rag": RAGEvaluator(), "agent": AgentEvaluator(agent=None)}
-    except ImportError as e:
-        print(f"[WARN] 评测器依赖缺失，跳过格式校验（只做 gold 校验）: {e}")
+    except Exception as e:
+        print(f"[WARN] 评测器不可用(依赖缺失或无 API Key)，跳过格式校验(只做 gold 校验): {type(e).__name__}: {e}")
         evaluators = None
 
     if evaluators is not None:
