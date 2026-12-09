@@ -1,0 +1,32 @@
+# ============================================================
+# ai-eval-platform 评测平台依赖
+#
+# 说明：本平台不直接依赖重型模型，它通过 sys.path 复用三个平级项目
+#       （rag-knowledge-base / ticket-agent / agent-test-trace）的代码。
+#       因此「跑评测」需要三个项目的依赖都装齐。
+#
+# 本地开发：直接用 conda 环境 rag（已装齐全部依赖）。
+# CI 环境：见 requirements-ci.txt（不含 torch/faiss 等重型件，
+#          用 stub 模式跑 L1 冒烟，详见 .github/workflows/ai-eval.yml）。
+# ============================================================
+
+# ---- 评测框架 ----
+deepeval>=1.0
+
+# ---- 被测系统依赖（复用平级项目）----
+# RAG 侧
+sentence-transformers==3.3.1
+transformers==4.46.3
+faiss-cpu>=1.10
+rank-bm25==0.2.2
+jieba==0.42.1
+pypdf==5.1.0
+numpy>=1.26,<3
+
+# Agent 侧
+openai>=1.50.0
+python-dotenv==1.0.1
+pydantic>=2.0
+
+# ---- 测试 ----
+pytest>=8.0

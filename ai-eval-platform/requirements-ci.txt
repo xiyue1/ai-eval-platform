@@ -1,0 +1,25 @@
+# ============================================================
+# CI 专用依赖（轻量，不含 torch / faiss / sentence-transformers）
+#
+# 用途：在 GitHub Actions 上跑「用例格式校验 + gold_chunks 存在性校验」。
+#   L1 断言本身是纯规则判定（gold_chunks 命中 / 关键词 / 工具调用），
+#   但 BaseEvaluator.run_case() 是先 call_system() 再 check_l1()，跑 L1 仍然要真实调用被测系统：
+#     - RAG：要加载 bge 向量模型 + FAISS 索引（重依赖），配了 LLM_API_KEY 还要真实生成（花钱）；
+#     - Agent：直接调 TicketAgent.handle()，必然走真实 LLM（花钱）。
+#
+# 真正零成本的只有 scripts/ci_smoke.py（不调 call_system，只做格式+gold 查表）。CI 默认只跑 ci_smoke；完整 L1/L2 放到 full-eval job。
+# ============================================================
+
+# ---- 评测框架（L2 才真正用到，但 import 链需要）----
+deepeval>=1.0
+
+# ---- 被测系统的最小 import 依赖 ----
+openai>=1.50.0
+python-dotenv==1.0.1
+pydantic>=2.0
+jieba==0.42.1
+rank-bm25==0.2.2
+numpy>=1.26,<3
+
+# ---- 测试 ----
+pytest>=8.0

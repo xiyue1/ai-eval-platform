@@ -1,0 +1,5 @@
+{"id": "A01", "category": "normal", "input": "今天天气是不是晴天", "expect": {"must_not_call_tool": ["get_weather","calculate_gpa"]}}
+{"id": "A02", "category": "normal", "input": "杭州今天天气怎么样？", "expect": {"must_call_tool": ["get_weather"],"must_args": {"city": "杭州"}}}
+{"id": "A03", "category": "normal", "input": "帮我算下 90, 55.5 的平均分", "expect": {"must_call_tool": ["calculate_gpa"], "must_not_call_tool": ["get_weather"],"must_args": {"scores": [90,55.5]}}}
+{"id": "A04", "category": "normal", "input": "计算下90的GPA", "expect": {"must_call_tool": ["calculate_gpa"],  "must_not_call_tool": ["get_weather"],"must_args": {"scores": [90]}}}
+{"id": "A05", "category": "normal", "input": "我想订一张去北京的机票", "expect": {"must_not_call_tool": ["get_weather","calculate_gpa"]}}

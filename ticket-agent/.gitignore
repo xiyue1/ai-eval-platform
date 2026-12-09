@@ -1,0 +1,31 @@
+# 凭据：绝不能进版本库
+.env
+
+# 虚拟环境
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 运行产物：日志与评测报告
+logs/
+eval/*.json
+
+# 运行期生成的数据：不得进版本库
+# memory.db 含真实对话历史（隐私 + 运行态）
+# _eval_memory.db 是评测用的隔离库
+# policy_vectors.json 是 embedding 缓存，由 policies.md 内容哈希驱动、会自动重算
+data/memory.db
+data/_eval_memory.db
+data/policy_vectors.json
+# chroma_db 是 Chroma 向量库的持久化目录（运行产物，可由 policies.md 重建）
+data/chroma_db/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

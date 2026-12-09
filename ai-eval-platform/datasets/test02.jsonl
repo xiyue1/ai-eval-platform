@@ -1,0 +1,6 @@
+{"id": "RAG-M01", "category": "多轮-指代", "type": "rag", "turns": ["毕业需要修满多少学分？", "那绩点要求呢？"], "relevant": ["培养方案总则.md"], "reference": "毕业除修满165学分外，学位授予还要求平均学分绩点不低于2.0。", "gold_chunks": ["培养方案总则.md::0004"]}
+{"id": "RAG-M02", "category": "多轮-指代", "type": "rag", "turns": ["保研需要什么条件？", "英语有什么要求？"], "relevant": ["保研实施细则.md"], "reference": "保研要求通过大学英语六级（CET-6成绩≥425分）或雅思≥6.0。", "gold_chunks": ["保研实施细则.md::0001"]}
+{"id": "RAG-M03", "category": "多轮-省略主语", "type": "rag", "turns": ["转专业什么时候可以申请？", "需要哪些材料？"], "relevant": ["转专业管理办法.md"], "reference": "转专业材料初审需提交成绩单与个人陈述。", "gold_chunks": ["转专业管理办法.md::0001"]}
+{"id": "RAG-M04", "category": "多轮-话题延续", "type": "rag", "turns": ["奖学金分几档？", "最高那档多少钱？"], "relevant": ["奖学金评定办法.md"], "reference": "奖学金最高档为国家奖学金，8000元/人·年。", "gold_chunks": ["奖学金评定办法.md::0000"]}
+{"id": "RAG-M05", "category": "多轮-条件追问", "type": "rag", "turns": ["辅修有学分要求吗？", "那微专业呢？"], "relevant": ["辅修与微专业细则.md"], "reference": "微专业学分要求：大数据分析技术16学分、人工智能应用基础14学分。", "gold_chunks": ["辅修与微专业细则.md::0000"]}
+{"id": "RAG-M06", "category": "多轮-纠错", "type": "rag", "turns": ["机器学习课程几学分？", "我说的是数据挖掘那门"], "relevant": ["课程大纲-数据挖掘.md"], "reference": "数据仓库与数据挖掘课程为3学分。", "gold_chunks": ["课程大纲-数据挖掘.md::0000"]}

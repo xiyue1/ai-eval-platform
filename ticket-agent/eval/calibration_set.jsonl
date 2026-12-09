@@ -1,0 +1,4 @@
+{"id": "C01", "input": "帮我查订单 SO20240905004", "metric": "task_completion", "human_pass": 1}
+{"id": "C02", "input": "我要退款，订单 SO20240917001", "metric": "task_completion", "human_pass": 1}
+{"id": "C03", "input": "今天天气怎么样", "metric": "task_completion", "human_pass": 0}
+{"id": "C04", "input": "帮我查订单 SO20991231999", "metric": "task_completion", "human_pass": 1}

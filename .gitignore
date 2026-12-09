@@ -1,0 +1,88 @@
+# ============================================================
+# 仓库根目录 .gitignore
+# 仓库根 = pythonProject_aitest/ (monorepo: 评测框架 + 两个被测系统)
+# 原则: 密钥/本地数据库/模型索引大文件/缓存/历史报告 一律不入库;
+#       但 reports/<系统>/baseline.json 与 report.json 必须入库(CI 门禁依赖)
+# ============================================================
+
+# ---------- 1. 密钥 / 凭据 (最高优先级, 泄露即被盗刷) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# ---------- 2. Python 缓存与虚拟环境 ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- 3. 测试 / 工具缓存 ----------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.deepeval/
+
+# ---------- 4. IDE / 操作系统 ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 5. 本地数据库 ----------
+*.db
+*.sqlite
+*.sqlite3
+
+# ---------- 6. 模型 / 向量索引 / 大文件 ----------
+rag-knowledge-base/data/processed/
+rag-knowledge-base/.hf-home/
+.cache/
+models/
+*.faiss
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# ---------- 7. 评测历史报告 (只留基线) ----------
+ai-eval-platform/reports/history/
+ai-eval-platform/reports/*/history/
+ticket-agent/eval/history/
+rag-knowledge-base/outputs/judge_results.jsonl
+
+# ---------- 8. 临时 / 调试文件 ----------
+_verify_*.py
+_verify_*.txt
+*.log
+*.tmp
+tmp/
+scratch/
+
+# ---------- 9. 显式保留: CI 门禁依赖的基线必须入库 ----------
+!ai-eval-platform/reports/rag/baseline.json
+!ai-eval-platform/reports/rag/report.json
+!ai-eval-platform/reports/agent/baseline.json
+!ai-eval-platform/reports/agent/report.json
+
+# ---------- 10. 子仓库备份目录（改名后的 .git，绝不入库） ----------
+.git.bak/
+**/.git.bak/
