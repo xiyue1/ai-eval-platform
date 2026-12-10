@@ -83,13 +83,15 @@ jobs:
   #   - gate_check.py 单独判定，这里才允许失败。
   # ---------------------------------------------------------------------------
   eval-rag:
-    name: L2 - RAG eval (main / manual)
+    name: L2 - RAG eval (manual only)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: smoke-l1
-    if: |
-      (github.event_name == 'workflow_dispatch' && inputs.run_full_eval) ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    # 成本护栏：L2 会真实调用 LLM（生成 + judge），每次都是钱。
+    # 因此只在「手动触发 + 勾选 run_full_eval」时运行，
+    # push / PR 一律不跑 L2，只跑零成本的 L1。
+    # 需要跑全量时：Actions -> AI Eval Platform CI -> Run workflow -> 勾选 run_full_eval。
+    if: github.event_name == 'workflow_dispatch' && inputs.run_full_eval
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -163,13 +165,13 @@ jobs:
           python -c "import json;d=json.load(open('ai-eval-platform/reports/rag/report.json'));print(f'pass_rate={d[\"pass_rate\"]:.2%} ({d[\"passed\"]}/{d[\"total\"]})')" >> $GITHUB_STEP_SUMMARY
 
   eval-agent:
-    name: L2 - Agent eval (main / manual)
+    name: L2 - Agent eval (manual only)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     needs: smoke-l1
-    if: |
-      (github.event_name == 'workflow_dispatch' && inputs.run_full_eval) ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    # 成本护栏：Agent 用例是多轮 + 工具循环，单条 case 可能触发 5~10 次 LLM 调用，
+    # 比 RAG 更烧钱。同样只在手动触发 + 勾选 run_full_eval 时运行。
+    if: github.event_name == 'workflow_dispatch' && inputs.run_full_eval
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
