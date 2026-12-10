@@ -126,8 +126,9 @@ jobs:
           HF_ENDPOINT: https://huggingface.co
           # config.py 还会 setdefault NO_PROXY=*（为本地 VPN 绕过系统代理），
           # CI 下清空，避免影响 runner 正常出网。
+          # 注意：YAML 键名大小写不敏感，NO_PROXY 与 no_proxy 视为同一个键，
+          # 同时写会报 "already defined"，所以只保留一个（Linux 下 requests 读大写）。
           NO_PROXY: ""
-          no_proxy: ""
         run: |
           if [ ! -f data/processed/index/metas.json ]; then
             python scripts/ingest.py
