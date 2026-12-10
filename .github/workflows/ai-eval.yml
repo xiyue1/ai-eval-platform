@@ -135,6 +135,12 @@ jobs:
           fi
       - name: Run RAG eval (report only, never fails on gate)
         working-directory: ai-eval-platform
+        env:
+          # 与 Build index 步骤同理：config.py 会把 HF_ENDPOINT 设成国内镜像
+          # hf-mirror.com，海外 runner 连不上。评测阶段还要加载 reranker
+          # (BAAI/bge-reranker-base)，所以这里也必须覆盖成官方源。
+          HF_ENDPOINT: https://huggingface.co
+          NO_PROXY: ""
         run: |
           python run_eval.py --cases datasets/rag_cases.jsonl --mode regress \
             --out reports/rag/report.json \
