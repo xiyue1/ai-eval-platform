@@ -90,6 +90,8 @@ def main() -> int:
     ap.add_argument("--baseline", default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--min-pass-rate", type=float, default=0.90)
+    ap.add_argument("--no-block-on-regression", action="store_true",
+                    help="只出报告，不因基线退化而失败（CI 里先出报告，再由 gate_check.py 判定）")
     ap.add_argument("--update-baseline", action="store_true", help="跑完后把本次报告写成基线（用于首次建立/升级基线）")
     args = ap.parse_args()
 
@@ -118,6 +120,7 @@ def main() -> int:
         dry_run=args.dry_run,
         critical_categories=critical,
         min_pass_rate=args.min_pass_rate,
+        block_on_regression=not args.no_block_on_regression,
     )
 
     if args.update_baseline:

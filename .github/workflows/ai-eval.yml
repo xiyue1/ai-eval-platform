@@ -98,7 +98,9 @@ jobs:
       - name: Cache HF models
         uses: actions/cache@v4
         with:
-          path: ~/.cache/huggingface
+          # rag-knowledge-base/src/config.py 把 HF_HOME 重定向到项目内 .hf-home，
+          # 不是默认的 ~/.cache/huggingface，缓存路径必须对齐否则永不命中。
+          path: rag-knowledge-base/.hf-home
           key: hf-${{ hashFiles('ai-eval-platform/requirements.txt') }}
       - name: Install full deps
         run: pip install -r ai-eval-platform/requirements.txt
@@ -117,6 +119,15 @@ jobs:
           EOF
       - name: Build index if missing
         working-directory: rag-knowledge-base
+        env:
+          # config.py 用 os.environ.setdefault 设置 HF_ENDPOINT=hf-mirror.com（国内镜像），
+          # 但 GitHub runner 在海外，连不上国内镜像。这里预先设置官方源，
+          # setdefault 检测到变量已存在就不会覆盖，从而让 CI 走 huggingface.co。
+          HF_ENDPOINT: https://huggingface.co
+          # config.py 还会 setdefault NO_PROXY=*（为本地 VPN 绕过系统代理），
+          # CI 下清空，避免影响 runner 正常出网。
+          NO_PROXY: ""
+          no_proxy: ""
         run: |
           if [ ! -f data/processed/index/metas.json ]; then
             python scripts/ingest.py
